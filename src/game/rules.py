@@ -66,7 +66,11 @@ def apply_action(
         if p == state.dealer:
             # Bidding starts at (dealer + 1) % N, so dealer is always last
             state.phase = PLAYING
-            state.active_player = (state.dealer + 1) % state.num_players
+            order = (
+                (state.dealer + 1 + i) % state.num_players
+                for i in range(state.num_players)
+            )
+            state.active_player = max(order, key=lambda pid: state.bids[pid])
         else:
             state.active_player = (p + 1) % state.num_players
         return state

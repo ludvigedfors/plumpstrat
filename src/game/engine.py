@@ -18,9 +18,9 @@ class PlumpEngine:
     def __init__(
         self,
         num_players: int = 4,
-        hand_schedule: tuple[int, ...] = (10, 9, 8, 7, 6, 5, 4, 3, 2, 1),
+        hand_schedule: tuple[int, ...] = (13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1),
         bidding_mode: str = "simultaneous",
-        use_trump: bool = True,
+        use_trump: bool = False,
         scoring_fn: ScoringFn = default_scoring,
     ) -> None:
         self.num_players = num_players
