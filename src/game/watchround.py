@@ -50,18 +50,21 @@ def watch_round(
             )
             print(f"  P{p} plays {card_str(action)}{void_note}")
 
+            
             # apply_action clears current_trick as soon as the trick resolves
             if not state.current_trick:
                 winner = next(
                     i for i in range(state.num_players)
                     if state.tricks_won[i] > prev_tricks[i]
                 )
+                
                 print(
                     f"  -> P{winner} wins "
                     f"(tricks: {state.tricks_won[winner]}/{state.bids[winner]})"
                 )
                 trick_num += 1
 
+    
     print("\n=== Round Result ===")
     for i in range(state.num_players):
         pts = engine.scoring_fn(state.bids[i], state.tricks_won[i])
