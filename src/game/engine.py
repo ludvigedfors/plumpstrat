@@ -2,14 +2,14 @@ import random
 import time
 from typing import Callable
 
-from rules import (
+from plumpstrat.src.game.rules import (
     ScoringFn,
     apply_action,
     default_scoring,
     get_legal_actions,
     get_observation,
 )
-from state import BIDDING, ROUND_OVER, GameState, Observation
+from plumpstrat.src.game.state import BIDDING, ROUND_OVER, GameState, Observation
 
 AgentFn = Callable[[Observation, list[int]], int]
 

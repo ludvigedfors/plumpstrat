@@ -1,5 +1,5 @@
 from typing import Callable
-from state import BIDDING, PLAYING, ROUND_OVER, GameState, Observation
+from plumpstrat.src.game.state import BIDDING, PLAYING, ROUND_OVER, GameState, Observation
 
 ScoringFn = Callable[[int, int], int]
 
