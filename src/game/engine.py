@@ -29,31 +29,20 @@ class PlumpEngine:
         self.use_trump = use_trump
         self.scoring_fn = scoring_fn
 
-    def deal_round(
-        self,
-        hand_size: int,
-        dealer: int,
-        rng: random.Random,
-        match_scores: list[int] | None = None,
-    ) -> GameState:
+    def deal_round(self,hand_size: int,dealer: int,rng: random.Random,match_scores: list[int] | None = None,) -> GameState:
+        
         cards_needed = self.num_players * hand_size
+
         if cards_needed > 52:
             raise ValueError(f"Cannot deal {cards_needed} cards from a 52-card deck.")
 
         deck = list(range(52))
         rng.shuffle(deck)
 
-        hands = [
-            deck[i * hand_size : (i + 1) * hand_size]
-            for i in range(self.num_players)
-        ]
+        hands = [deck[i * hand_size : (i + 1) * hand_size] for i in range(self.num_players)]
 
         # Flip top remaining card for trump if cards remain in the deck
-        trump_suit = (
-            deck[cards_needed] // 13
-            if self.use_trump and cards_needed < 52
-            else None
-        )
+        trump_suit = (deck[cards_needed] // 13 if self.use_trump and cards_needed < 52 else None)
 
         return GameState(
             num_players=self.num_players,
@@ -84,14 +73,7 @@ class PlumpEngine:
     def step(self, state: GameState, action: int) -> GameState:
         return apply_action(state, action, self.scoring_fn)
 
-    def play_round(
-        self,
-        agents: list[AgentFn],
-        hand_size: int,
-        dealer: int,
-        rng: random.Random,
-        match_scores: list[int] | None = None,
-    ) -> GameState:
+    def play_round(self,agents: list[AgentFn],hand_size: int,dealer: int,rng: random.Random,match_scores: list[int] | None = None) -> GameState:
         state = self.deal_round(hand_size, dealer, rng, match_scores)
         while state.phase != ROUND_OVER:
             p = state.active_player
@@ -101,11 +83,8 @@ class PlumpEngine:
             self.step(state, action)
         return state
 
-    def play_match(
-        self,
-        agents: list[AgentFn],
-        rng: random.Random,
-    ) -> list[int]:
+    def play_match(self,agents: list[AgentFn],rng: random.Random) -> list[int]:
+
         if len(agents) != self.num_players:
             raise ValueError(f"Expected {self.num_players} agents, got {len(agents)}.")
 

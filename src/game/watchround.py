@@ -78,4 +78,4 @@ if __name__ == "__main__":
     bot = lambda obs, legal: rng.choice(legal)
 
     agents = [human_agent, bot, bot, bot]
-    watch_round(engine, agents, hand_size=7, dealer=0, rng=rng)
+    watch_round(engine, agents, hand_size=9, dealer=0, rng=rng)
