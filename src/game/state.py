@@ -67,7 +67,7 @@ class GameState:
 
 @dataclass(slots=True)
 class Observation:
-    """Information-hiding view passed to agents (never exposes opponent hands)."""
+    '''Information-hiding view passed to agents (never exposes opponent hands).'''
     player_id: int
     phase: int
     hand_size: int

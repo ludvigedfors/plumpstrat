@@ -11,6 +11,8 @@ from plumpstrat.src.game.rules import (
 )
 from plumpstrat.src.game.state import BIDDING, ROUND_OVER, GameState, Observation
 
+from plumpstrat.src.bots.greedybot import greedy_agent
+
 AgentFn = Callable[[Observation, list[int]], int]
 
 
@@ -106,7 +108,7 @@ if __name__ == "__main__":
     def random_agent(obs: Observation, legal: list[int]) -> int:
         return rng.choice(legal)
 
-    agents = [random_agent] * 4
+    agents = [greedy_agent, random_agent, random_agent, random_agent]
     n_matches = 1_000
     t0 = time.perf_counter()
 

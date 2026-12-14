@@ -3,6 +3,7 @@ import random
 from plumpstrat.src.game.engine import AgentFn, PlumpEngine
 from plumpstrat.src.game.state import BIDDING, PLAYING, ROUND_OVER, SUITS, card_str, hand_str
 from plumpstrat.src.game.player import human_agent
+from plumpstrat.src.bots.greedybot import greedy_agent
 
 def watch_round(
     engine: PlumpEngine,
@@ -10,7 +11,7 @@ def watch_round(
     hand_size: int,
     dealer: int,
     rng: random.Random,
-    show_all_hands: bool = False,
+    show_all_hands: bool = True,
 ) -> None:
     state = engine.deal_round(hand_size, dealer, rng)
     trump = SUITS[state.trump_suit] if state.trump_suit is not None else "None"
@@ -77,5 +78,5 @@ if __name__ == "__main__":
     engine = PlumpEngine(num_players=4, bidding_mode="simultaneous")
     bot = lambda obs, legal: rng.choice(legal)
 
-    agents = [human_agent, bot, bot, bot]
-    watch_round(engine, agents, hand_size=9, dealer=0, rng=rng)
+    agents = [human_agent, greedy_agent, bot, bot]
+    watch_round(engine, agents, hand_size=4, dealer=0, rng=rng)

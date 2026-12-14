@@ -1,5 +1,5 @@
 from plumpstrat.src.game.state import BIDDING, SUITS, Observation, card_str, hand_str
-
+from plumpstrat.src.game.probs import build_unseen_context, future_danger, p_win_trick
 
 def human_agent(obs: Observation, legal: list[int]) -> int:
     trump = SUITS[obs.trump_suit] if obs.trump_suit is not None else "None"
@@ -22,6 +22,7 @@ def human_agent(obs: Observation, legal: list[int]) -> int:
     )
     print(f"  Hand:  {hand_str(obs.my_hand)}")
     print("  Legal: " + "  ".join(f"[{i}] {card_str(c)}" for i, c in enumerate(options)))
+    # inspect_turn(obs, legal) # Toggle if want to see probs, very cluttery
 
     while True:
         prompt = "  Pick index (Enter for [0]): " if len(options) == 1 else "  Pick index: "
@@ -31,3 +32,13 @@ def human_agent(obs: Observation, legal: list[int]) -> int:
         if raw.isdigit() and 0 <= int(raw) < len(options):
             return options[int(raw)]
         print("  Invalid choice, try again.")
+
+
+def inspect_turn(obs: Observation, legal: list[int]) -> None:
+    ctx = build_unseen_context(obs)  # <-- populated once here
+    i = 0
+    for card in sorted(legal):
+        pw = p_win_trick(ctx, obs, card)
+        fd = future_danger(ctx, obs, card)
+        print(f"  [{i}]{card_str(card)}: p_win={pw:.2f}, future_danger={fd:.2f}")
+        i += 1  

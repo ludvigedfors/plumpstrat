@@ -11,10 +11,8 @@ def default_scoring(bid: int, tricks_won: int) -> int:
     return 5 if bid == 0 else 10 + bid
 
 
-def get_legal_actions(
-    state: GameState,
-    bidding_mode: str = "simultaneous",
-) -> list[int]:
+def get_legal_actions(state: GameState,bidding_mode: str = "simultaneous") -> list[int]:
+
     if state.phase == BIDDING:
         actions = list(range(state.hand_size + 1))
         if bidding_mode == "sequential" and state.active_player == state.dealer:
@@ -36,6 +34,7 @@ def get_legal_actions(
 
 
 def trick_winner(trick: list[tuple[int, int]], trump_suit: int | None) -> int:
+    
     """Return player_id who won the trick."""
     best_player, best_card = trick[0]
     best_suit = best_card // 13
@@ -53,11 +52,7 @@ def trick_winner(trick: list[tuple[int, int]], trump_suit: int | None) -> int:
     return best_player
 
 
-def apply_action(
-    state: GameState,
-    action: int,
-    scoring_fn: ScoringFn = default_scoring,
-) -> GameState:
+def apply_action(state: GameState,action: int,scoring_fn: ScoringFn = default_scoring) -> GameState:
     """Advance state in place with a legal action (bid or card 0-51)."""
     p = state.active_player
 
@@ -106,11 +101,8 @@ def apply_action(
     return state
 
 
-def get_observation(
-    state: GameState,
-    player_id: int,
-    bidding_mode: str = "simultaneous",
-) -> Observation:
+def get_observation(state: GameState,player_id: int,bidding_mode: str = "simultaneous") -> Observation:
+
     """Build an agent-safe view. Hides all bids during simultaneous bidding."""
     if state.phase == BIDDING and bidding_mode == "simultaneous":
         visible_bids = [-1] * state.num_players
